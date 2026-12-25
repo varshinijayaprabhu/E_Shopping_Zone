@@ -81,9 +81,6 @@ JWT_EXPIRATION_MS=900000
 # Refresh token expiration (7 days = 604800 seconds)
 REFRESH_TOKEN_EXPIRATION_SEC=604800
 
-# Administrative Merchant registration invite code
-ESHOPPING_MERCHANT_INVITE_CODE=ESHOPPING_MERCHANT_INVITE_2026
-
 # Internal Saga inter-service authentication secret
 ESHOPPING_INTERNAL_SERVICE_SECRET=ESHOPPING_INTERNAL_SERVICE_SECRET_2026
 

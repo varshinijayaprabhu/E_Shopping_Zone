@@ -59,7 +59,7 @@
                                                 ]
                                   },
                                   {
-                                      "name":  "02 - Register Merchant (With Invite Code)",
+                                      "name":  "02 - Register Merchant (Pending Admin Approval)",
                                       "request":  {
                                                       "method":  "POST",
                                                       "header":  [
@@ -70,7 +70,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"email\": \"merchant.postman@eshopping.com\",\n  \"password\": \"Password@123\",\n  \"fullName\": \"Bob Merchant Enterprise\",\n  \"phoneNumber\": \"+91-9876543211\",\n  \"merchantInviteCode\": \"ESHOPPING_MERCHANT_INVITE_2026\"\n}"
+                                                                   "raw":  "{\n  \"email\": \"merchant.postman@eshopping.com\",\n  \"password\": \"Password@123\",\n  \"fullName\": \"Bob Merchant Enterprise\",\n  \"phoneNumber\": \"+91-9876543211\"\n}"
                                                                },
                                                       "url":  {
                                                                   "raw":  "{{baseUrl}}/api/auth/register-merchant",

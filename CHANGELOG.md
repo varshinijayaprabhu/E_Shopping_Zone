@@ -4,6 +4,12 @@ All notable changes to the **E-ShoppingZone** project will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Removed / Deprecated
+- **Complete Retirement of Legacy Merchant Invite Code**:
+  - Removed `merchantInviteCode` from `AuthServiceImpl`, `MerchantRegisterRequestDTO`, `AuthController`, and configuration files.
+  - Deleted `InvalidInviteCodeException`.
+  - All public merchant registrations now strictly create accounts in `PENDING_APPROVAL` status (`enabled = false`), enforcing Zero-Trust Administrator Approval governance via the Admin Portal before activation.
+  - Updated E2E automation script (`verify-full-system-e2e.ps1`) and Postman collection to test the Administrator approval workflow.
 
 ## [1.1.0] - 2026-11-08
 ### Added

@@ -109,9 +109,9 @@ You can immediately sign in at [http://localhost:5173](http://localhost:5173) wi
 | :--- | :--- | :--- | :--- |
 | 👤 **Customer** | `customer@eshopping.com` | `Pass1234!` | Pre-funded with **₹15,000.00** wallet balance; ready to add items to cart and execute checkout. |
 | 🏪 **Merchant** | `merchant@eshopping.com` | `Pass1234!` | Registered merchant; owner of 12 catalog products; access to merchant dashboard and stock controls. |
+| 👑 **Administrator** | `admin@eshopping.com` | `Pass1234!` | Platform administrator; reviews pending merchant registrations and manages disputes. |
 
-*To onboard a new merchant via the registration form, use the administrative secret code:*  
-**`ESHOPPING_MERCHANT_INVITE_2026`**
+*To onboard a new merchant, sign up via the Merchant tab on `/register`. The account is reviewed and activated by logging into the Admin Portal (`admin@eshopping.com`).*
 
 ---
 

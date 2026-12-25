@@ -71,15 +71,14 @@ All error responses adhere to the standard JSON structure:
 
 ### 2.2 Merchant Registration
 - **Method / Path**: `POST /api/auth/register-merchant`
-- **Access**: Public (requires valid administrative invite code)
+- **Access**: Public (registers merchant in PENDING_APPROVAL status until approved by Administrator)
 - **Request Body**:
   ```json
   {
     "fullName": "Bob Merchant",
     "email": "merchant@eshopping.com",
     "password": "Password@123",
-    "phone": "+919876543211",
-    "inviteCode": "ESHOPPING_MERCHANT_INVITE_2026"
+    "phoneNumber": "+919876543211"
   }
   ```
 - **Response `201 Created`**:

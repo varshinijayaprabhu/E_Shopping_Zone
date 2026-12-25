@@ -4,7 +4,6 @@ import com.eshopping.profile.dto.*;
 import com.eshopping.profile.entity.User;
 import com.eshopping.profile.exception.EmailAlreadyExistsException;
 import com.eshopping.profile.exception.InvalidCredentialsException;
-import com.eshopping.profile.exception.InvalidInviteCodeException;
 import com.eshopping.profile.repository.UserRepository;
 import com.eshopping.profile.security.JwtTokenProvider;
 import com.eshopping.profile.service.AuthService;
@@ -33,9 +32,6 @@ public class AuthServiceImpl implements AuthService {
     private final JwtTokenProvider jwtTokenProvider;
     private final RefreshTokenService refreshTokenService;
     private final com.eshopping.profile.security.OAuth2ExchangeCodeStore exchangeCodeStore;
-
-    @Value("${eshopping.security.merchant-invite-code:ESHOPPING_MERCHANT_INVITE_2026}")
-    private String merchantInviteCode;
 
     @Value("${eshopping.security.jwt.refresh-expiration-days:7}")
     private int refreshExpirationDays;
@@ -83,39 +79,27 @@ public class AuthServiceImpl implements AuthService {
             throw new EmailAlreadyExistsException("User with email '" + request.getEmail() + "' already exists");
         }
 
-        boolean hasInviteCode = request.getMerchantInviteCode() != null && !request.getMerchantInviteCode().trim().isEmpty();
-        if (hasInviteCode && !request.getMerchantInviteCode().trim().equals(merchantInviteCode)) {
-            throw new InvalidInviteCodeException("Invalid merchant invite code: '" + request.getMerchantInviteCode() + "'");
-        }
-
         User user = new User();
         user.setEmail(request.getEmail().toLowerCase().trim());
         user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         user.setFullName(request.getFullName().trim());
         user.setPhoneNumber(request.getPhoneNumber());
         user.setAuthProvider("LOCAL");
+        // Merchant accounts start as disabled (PENDING_APPROVAL) until verified by Administrator
+        user.setEnabled(false);
         user.addRole("ROLE_MERCHANT");
 
-        if (hasInviteCode) {
-            user.setEnabled(true);
-            User savedUser = userRepository.save(user);
-            log.info("Registered and activated new merchant via invite code: {}", savedUser.getEmail());
-            return createAuthResponse(savedUser, clientIp, userAgent, response);
-        } else {
-            // Merchant accounts without invite code start as disabled (PENDING_APPROVAL) until verified by Administrator
-            user.setEnabled(false);
-            User savedUser = userRepository.save(user);
-            log.info("Registered new merchant account (PENDING APPROVAL): {}", savedUser.getEmail());
+        User savedUser = userRepository.save(user);
+        log.info("Registered new merchant account (PENDING APPROVAL): {}", savedUser.getEmail());
 
-            // Return user summary without active session tokens until approved
-            AuthResponseDTO.UserSummary summary = new AuthResponseDTO.UserSummary(
-                    savedUser.getId(),
-                    savedUser.getEmail(),
-                    savedUser.getFullName(),
-                    savedUser.getRoles()
-            );
-            return new AuthResponseDTO(null, 0L, summary);
-        }
+        // Return user summary without active session tokens until approved
+        AuthResponseDTO.UserSummary summary = new AuthResponseDTO.UserSummary(
+                savedUser.getId(),
+                savedUser.getEmail(),
+                savedUser.getFullName(),
+                savedUser.getRoles()
+        );
+        return new AuthResponseDTO(null, 0L, summary);
     }
 
     @Override

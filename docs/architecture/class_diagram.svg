@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3400 2380" width="3400" height="2380" style="background-color:#ffffff;">
+    <rect width="3400" height="2380" fill="#ffffff"/>
+
+    <!-- ==================== TIER 1 (TOP): GATEWAY, PROFILE, CART ==================== -->
+    
+    <!-- 1. API GATEWAY CONTAINER -->
+    
+      <g id="service-gateway">
+        <!-- Container Box -->
+        <rect x="60" y="50" width="780" height="390" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 60 100 L 60 62 Q 60 50 72 50 L 828 50 Q 840 50 840 62 L 840 100 Z" fill="#fef3c7"/>
+        <line x1="60" y1="100" x2="840" y2="100" stroke="#f59e0b" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="80" y="82" fill="#92400e" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Spring Cloud Gateway (Port: 8080)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="479" y="61" width="346" height="28" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="652" y="80" fill="#92400e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Perimeter Ingress • Token Validation</text>
+      </g>
+    
+    
+      <g>
+        <rect x="90" y="130" width="720" height="190" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="90" y="130" width="720" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="90" y1="176" x2="810" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="450" y="160" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">JwtAuthenticationFilter</text>
+        <text x="108" y="200" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- tokenProvider: JwtTokenProvider</text><text x="108" y="228" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- headerSanitizer: HeaderSanitizer</text>
+        <line x1="90" y1="248" x2="810" y2="248" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="108" y="272" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ filter(ServerWebExchange, GatewayFilterChain): Mono&lt;Void&gt;</text><text x="108" y="300" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ extractBearerToken(ServerHttpRequest): String</text>
+      </g>
+    
+
+    <!-- 2. PROFILE SERVICE CONTAINER -->
+    
+      <g id="service-profile">
+        <!-- Container Box -->
+        <rect x="870" y="50" width="1220" height="390" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 870 100 L 870 62 Q 870 50 882 50 L 2078 50 Q 2090 50 2090 62 L 2090 100 Z" fill="#dbeafe"/>
+        <line x1="870" y1="100" x2="2090" y2="100" stroke="#3b82f6" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="890" y="82" fill="#1e40af" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Profile Service (Port: 8081)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="1627" y="61" width="448" height="28" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="1851" y="80" fill="#1e40af" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Identity • BCrypt Passwords &amp;amp; RTR Tokens</text>
+      </g>
+    
+    
+      <g>
+        <rect x="900" y="120" width="510" height="246" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="900" y="120" width="510" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="900" y1="166" x2="1410" y2="166" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1155" y="150" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">User</text>
+        <text x="918" y="190" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="918" y="218" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- email: String</text><text x="918" y="246" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- passwordHash: String</text><text x="918" y="274" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- roles: Set&lt;Role&gt;</text>
+        <line x1="900" y1="294" x2="1410" y2="294" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="918" y="318" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ hasRole(String roleName): boolean</text><text x="918" y="346" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ isEnabled(): boolean</text>
+      </g>
+    
+    
+      <g>
+        <rect x="1530" y="120" width="530" height="274" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1530" y="120" width="530" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="1530" y1="166" x2="2060" y2="166" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1795" y="150" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">RefreshToken</text>
+        <text x="1548" y="190" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="1548" y="218" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- userId: Long</text><text x="1548" y="246" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- tokenHash: String</text><text x="1548" y="274" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- expiryDate: LocalDateTime</text><text x="1548" y="302" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- revoked: boolean</text>
+        <line x1="1530" y1="322" x2="2060" y2="322" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="1548" y="346" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ isExpired(): boolean</text><text x="1548" y="374" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ revoke(): void</text>
+      </g>
+    
+    
+      <g>
+        <line x1="1410" y1="245" x2="1530" y2="245" stroke="#475569" stroke-width="2.2" />
+        <rect x="1415.5" y="231" width="109" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="1470" y="250" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">owns (1:N)</text>
+      </g>
+    
+
+    <!-- 3. CART SERVICE CONTAINER -->
+    
+      <g id="service-cart">
+        <!-- Container Box -->
+        <rect x="2120" y="50" width="1220" height="390" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 2120 100 L 2120 62 Q 2120 50 2132 50 L 3328 50 Q 3340 50 3340 62 L 3340 100 Z" fill="#fef9c3"/>
+        <line x1="2120" y1="100" x2="3340" y2="100" stroke="#ca8a04" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="2140" y="82" fill="#854d0e" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Cart Service (Port: 8083)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="2962" y="61" width="363" height="28" rx="6" fill="#ffffff" stroke="#ca8a04" stroke-width="1.2"/>
+        <text x="3143.5" y="80" fill="#854d0e" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Authoritative Shopping Cart Aggregator</text>
+      </g>
+    
+    
+      <g>
+        <rect x="2150" y="130" width="510" height="218" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="2150" y="130" width="510" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="2150" y1="176" x2="2660" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="2405" y="160" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Cart</text>
+        <text x="2168" y="200" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="2168" y="228" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- customerId: Long</text><text x="2168" y="256" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- items: List&lt;CartItem&gt;</text>
+        <line x1="2150" y1="276" x2="2660" y2="276" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="2168" y="300" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ addItem(Product p, int qty): void</text><text x="2168" y="328" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ computeGrandTotal(): BigDecimal</text>
+      </g>
+    
+    
+      <g>
+        <rect x="2790" y="130" width="520" height="218" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="2790" y="130" width="520" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="2790" y1="176" x2="3310" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="3050" y="160" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">CartItem</text>
+        <text x="2808" y="200" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="2808" y="228" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- cartId: Long</text><text x="2808" y="256" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- productId: Long</text><text x="2808" y="284" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- quantity: Integer</text>
+        <line x1="2790" y1="304" x2="3310" y2="304" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="2808" y="328" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ getSubtotal(BigDecimal price): BigDecimal</text>
+      </g>
+    
+    
+      <g>
+        <line x1="2660" y1="240" x2="2790" y2="240" stroke="#475569" stroke-width="2.2" />
+        <rect x="2653.5" y="226" width="143" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="2725" y="245" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">contains (1:N)</text>
+      </g>
+    
+
+
+    <!-- ==================== TIER 2 (MIDDLE): ORDER SERVICE & PRODUCT SERVICE ==================== -->
+
+    <!-- 4. ORDER SERVICE CONTAINER (SAGA ORCHESTRATOR & STRATEGY PATTERN) -->
+    
+      <g id="service-order">
+        <!-- Container Box -->
+        <rect x="60" y="480" width="2180" height="1070" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 60 530 L 60 492 Q 60 480 72 480 L 2228 480 Q 2240 480 2240 492 L 2240 530 Z" fill="#e0e7ff"/>
+        <line x1="60" y1="530" x2="2240" y2="530" stroke="#6366f1" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="80" y="512" fill="#3730a3" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Order Service (Port: 8084)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="1683.5" y="491" width="541.5" height="28" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.2"/>
+        <text x="1954.25" y="510" fill="#3730a3" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Distributed Pre-Persistence Saga &amp;amp; Strategy Payment</text>
+      </g>
+    
+    
+    <!-- Left Column: Order and OrderItem -->
+    
+      <g>
+        <rect x="100" y="560" width="510" height="330" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="100" y="560" width="510" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="100" y1="606" x2="610" y2="606" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="355" y="590" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Order</text>
+        <text x="118" y="630" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="118" y="658" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- orderNumber: String</text><text x="118" y="686" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- customerId: Long</text><text x="118" y="714" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- orderStatus: OrderStatus</text><text x="118" y="742" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- paymentMethod: PaymentMethod</text><text x="118" y="770" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- totalAmount: BigDecimal</text><text x="118" y="798" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- items: List&lt;OrderItem&gt;</text>
+        <line x1="100" y1="818" x2="610" y2="818" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="118" y="842" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ calculateTotal(): BigDecimal</text><text x="118" y="870" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ transitionTo(OrderStatus newStatus): void</text>
+      </g>
+    
+
+    
+      <g>
+        <rect x="100" y="960" width="510" height="274" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="100" y="960" width="510" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="100" y1="1006" x2="610" y2="1006" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="355" y="990" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">OrderItem</text>
+        <text x="118" y="1030" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="118" y="1058" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- orderId: Long</text><text x="118" y="1086" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- productId: Long</text><text x="118" y="1114" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- productNameSnapshot: String</text><text x="118" y="1142" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- unitPriceSnapshot: BigDecimal</text><text x="118" y="1170" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- quantity: Integer</text>
+        <line x1="100" y1="1190" x2="610" y2="1190" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="118" y="1214" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ getSubtotal(): BigDecimal</text>
+      </g>
+    
+    
+      <g>
+        <line x1="355" y1="870" x2="355" y2="960" stroke="#475569" stroke-width="2.2" />
+        <rect x="283.5" y="901" width="143" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="355" y="920" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">contains (1:N)</text>
+      </g>
+    
+
+    <!-- Center Column: CheckoutSagaOrchestrator -->
+    
+      <g>
+        <rect x="680" y="680" width="890" height="274" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="680" y="680" width="890" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="680" y1="726" x2="1570" y2="726" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1125" y="710" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">CheckoutSagaOrchestrator</text>
+        <text x="698" y="750" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- cartClient: CartServiceClient</text><text x="698" y="778" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- productClient: ProductServiceClient</text><text x="698" y="806" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- walletClient: WalletServiceClient</text><text x="698" y="834" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- paymentStrategy: PaymentStrategy</text><text x="698" y="862" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- orderRepository: OrderRepository</text>
+        <line x1="680" y1="882" x2="1570" y2="882" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="698" y="906" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ executeCheckout(CheckoutRequestDTO req): OrderDetailsDTO</text><text x="698" y="934" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ compensateFailedCheckout(Order order, SagaStep failedStep): void</text>
+      </g>
+    
+    
+      <g>
+        <line x1="680" y1="780" x2="610" y2="780" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <rect x="586.25" y="766" width="117.5" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="645" y="785" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">coordinates</text>
+      </g>
+    
+    
+      <g>
+        <line x1="1570" y1="780" x2="1640" y2="780" stroke="#475569" stroke-width="2.2" />
+        <rect x="1520.75" y="766" width="168.5" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="1605" y="785" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">delegates payment</text>
+      </g>
+    
+
+    <!-- Right Column: PaymentStrategy Interface and Implementations -->
+    
+      <g>
+        <rect x="1640" y="560" width="560" height="130" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1640" y="560" width="560" height="58" rx="8" fill="#f8fafc"/>
+        <line x1="1640" y1="618" x2="2200" y2="618" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="1920" y="582" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+        <text x="1920" y="606" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">PaymentStrategy</text>
+        
+        
+        <text x="1658" y="642" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processPayment(Order order): PaymentResult</text><text x="1658" y="670" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processRefund(Order order): RefundResult</text>
+      </g>
+    
+
+    
+      <g>
+        <rect x="1640" y="760" width="560" height="118" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1640" y="760" width="560" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="1640" y1="806" x2="2200" y2="806" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1920" y="790" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">CodPaymentStrategy</text>
+        
+        
+        <text x="1658" y="830" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processPayment(Order order): PaymentResult</text><text x="1658" y="858" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processRefund(Order order): RefundResult</text>
+      </g>
+    
+    
+      <g>
+        <line x1="1920" y1="690" x2="1920" y2="760" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <rect x="1865.5" y="711" width="109" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="1920" y="730" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">implements</text>
+      </g>
+    
+
+    
+      <g>
+        <rect x="1640" y="930" width="560" height="162" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1640" y="930" width="560" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="1640" y1="976" x2="2200" y2="976" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1920" y="960" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">WalletPaymentStrategy</text>
+        <text x="1658" y="1000" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- walletClient: WalletServiceClient</text>
+        <line x1="1640" y1="1020" x2="2200" y2="1020" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="1658" y="1044" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processPayment(Order order): PaymentResult</text><text x="1658" y="1072" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processRefund(Order order): RefundResult</text>
+      </g>
+    
+    
+      <g>
+        <line x1="1920" y1="870" x2="1920" y2="930" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <rect x="1865.5" y="886" width="109" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="1920" y="905" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">implements</text>
+      </g>
+    
+
+    
+      <g>
+        <rect x="1640" y="1140" width="560" height="190" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1640" y="1140" width="560" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="1640" y1="1186" x2="2200" y2="1186" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1920" y="1170" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">RazorpayPaymentStrategy</text>
+        <text x="1658" y="1210" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- razorpayClient: RazorpayClient</text>
+        <line x1="1640" y1="1230" x2="2200" y2="1230" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="1658" y="1254" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processPayment(Order order): PaymentResult</text><text x="1658" y="1282" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ verifySignature(orderId, payId, sig): boolean</text><text x="1658" y="1310" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ processRefund(Order order): RefundResult</text>
+      </g>
+    
+    
+      <g>
+        <line x1="1920" y1="1075" x2="1920" y2="1140" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <rect x="1865.5" y="1093.5" width="109" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="1920" y="1112.5" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">implements</text>
+      </g>
+    
+
+
+    <!-- 5. PRODUCT SERVICE CONTAINER -->
+    
+      <g id="service-product">
+        <!-- Container Box -->
+        <rect x="2280" y="480" width="1060" height="1070" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 2280 530 L 2280 492 Q 2280 480 2292 480 L 3328 480 Q 3340 480 3340 492 L 3340 530 Z" fill="#d1fae5"/>
+        <line x1="2280" y1="530" x2="3340" y2="530" stroke="#10b981" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="2300" y="512" fill="#065f46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Product Service (Port: 8082)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="2894" y="491" width="431" height="28" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.2"/>
+        <text x="3109.5" y="510" fill="#065f46" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Catalog &amp;amp; Optimistic Inventory Locking</text>
+      </g>
+    
+    
+      <g>
+        <rect x="2320" y="560" width="980" height="330" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="2320" y="560" width="980" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="2320" y1="606" x2="3300" y2="606" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="2810" y="590" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Product</text>
+        <text x="2338" y="630" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="2338" y="658" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- categoryId: Long</text><text x="2338" y="686" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- merchantId: Long</text><text x="2338" y="714" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- sku: String</text><text x="2338" y="742" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- name: String</text><text x="2338" y="770" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- price: BigDecimal</text><text x="2338" y="798" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- active: Boolean</text>
+        <line x1="2320" y1="818" x2="3300" y2="818" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="2338" y="842" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ isOwnedBy(Long merchantId): boolean</text><text x="2338" y="870" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ updateDetails(ProductUpdateDTO dto): void</text>
+      </g>
+    
+
+    
+      <g>
+        <rect x="2320" y="960" width="980" height="302" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="2320" y="960" width="980" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="2320" y1="1006" x2="3300" y2="1006" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="2810" y="990" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Inventory</text>
+        <text x="2338" y="1030" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="2338" y="1058" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- productId: Long</text><text x="2338" y="1086" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- availableStock: Integer</text><text x="2338" y="1114" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- reservedStock: Integer</text><text x="2338" y="1142" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- version: Long  (@Version)</text>
+        <line x1="2320" y1="1162" x2="3300" y2="1162" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="2338" y="1186" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ reserve(int qty): void</text><text x="2338" y="1214" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ release(int qty): void</text><text x="2338" y="1242" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ commit(int qty): void</text>
+      </g>
+    
+    
+      <g>
+        <line x1="2810" y1="862" x2="2810" y2="960" stroke="#475569" stroke-width="2.2" />
+        <rect x="2708.75" y="897" width="202.5" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="2810" y="916" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">1-to-1 stock tracking</text>
+      </g>
+    
+
+
+    <!-- ==================== TIER 3 (BOTTOM): WALLET SERVICE & ADMIN SERVICE ==================== -->
+
+    <!-- 6. WALLET SERVICE CONTAINER -->
+    
+      <g id="service-wallet">
+        <!-- Container Box -->
+        <rect x="60" y="1590" width="1580" height="520" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 60 1640 L 60 1602 Q 60 1590 72 1590 L 1628 1590 Q 1640 1590 1640 1602 L 1640 1640 Z" fill="#ccfbf1"/>
+        <line x1="60" y1="1640" x2="1640" y2="1640" stroke="#14b8a6" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="80" y="1622" fill="#115e59" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Wallet Service (Port: 8085)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="1126" y="1601" width="499" height="28" rx="6" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2"/>
+        <text x="1375.5" y="1620" fill="#115e59" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Digital Financial Ledger &amp;amp; Pessimistic Locking</text>
+      </g>
+    
+    
+      <g>
+        <rect x="100" y="1670" width="660" height="274" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="100" y="1670" width="660" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="100" y1="1716" x2="760" y2="1716" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="430" y="1700" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Wallet</text>
+        <text x="118" y="1740" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="118" y="1768" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- customerId: Long</text><text x="118" y="1796" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- currentBalance: BigDecimal</text><text x="118" y="1824" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- status: WalletStatus</text><text x="118" y="1852" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- version: Long</text>
+        <line x1="100" y1="1872" x2="760" y2="1872" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="118" y="1896" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ debit(BigDecimal amount): void</text><text x="118" y="1924" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ credit(BigDecimal amount): void</text>
+      </g>
+    
+    
+      <g>
+        <rect x="900" y="1670" width="700" height="274" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="900" y="1670" width="700" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="900" y1="1716" x2="1600" y2="1716" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="1250" y="1700" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">WalletTransaction</text>
+        <text x="918" y="1740" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="918" y="1768" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- walletId: Long</text><text x="918" y="1796" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- transactionRef: String</text><text x="918" y="1824" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- idempotencyKey: String</text><text x="918" y="1852" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- type: String</text><text x="918" y="1880" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- amount: BigDecimal</text>
+        <line x1="900" y1="1900" x2="1600" y2="1900" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="918" y="1924" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ recordAudit(BigDecimal before, BigDecimal after): void</text>
+      </g>
+    
+    
+      <g>
+        <line x1="760" y1="1800" x2="900" y2="1800" stroke="#475569" stroke-width="2.2" />
+        <rect x="775.5" y="1786" width="109" height="28" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="830" y="1805" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">logs (1:N)</text>
+      </g>
+    
+
+    <!-- 7. ADMIN SERVICE CONTAINER -->
+    
+      <g id="service-admin">
+        <!-- Container Box -->
+        <rect x="1680" y="1590" width="1660" height="520" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
+        
+        <!-- Header Banner -->
+        <path d="M 1680 1640 L 1680 1602 Q 1680 1590 1692 1590 L 3328 1590 Q 3340 1590 3340 1602 L 3340 1640 Z" fill="#ffe4e6"/>
+        <line x1="1680" y1="1640" x2="3340" y2="1640" stroke="#f43f5e" stroke-width="1.8"/>
+
+        <!-- Service Title & Port -->
+        <text x="1700" y="1622" fill="#9f1239" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold">Admin Service (Port: 8086)</text>
+        
+        <!-- Subtitle Responsibility Badge -->
+        <rect x="2860" y="1601" width="465" height="28" rx="6" fill="#ffffff" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="3092.5" y="1620" fill="#9f1239" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Platform Governance &amp;amp; 2-Minute Dispute SLA</text>
+      </g>
+    
+    
+      <g>
+        <rect x="1720" y="1670" width="760" height="330" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="1720" y="1670" width="760" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="1720" y1="1716" x2="2480" y2="1716" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="2100" y="1700" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">DisputeTicket</text>
+        <text x="1738" y="1740" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="1738" y="1768" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- orderId: Long</text><text x="1738" y="1796" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- customerId: Long</text><text x="1738" y="1824" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- merchantId: Long</text><text x="1738" y="1852" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- refundAmount: BigDecimal</text><text x="1738" y="1880" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- status: DisputeStatus</text><text x="1738" y="1908" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- merchantDeadline: LocalDateTime</text>
+        <line x1="1720" y1="1928" x2="2480" y2="1928" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="1738" y="1952" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ isSlaBreached(): boolean</text><text x="1738" y="1980" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ escalateToAdmin(): void</text>
+      </g>
+    
+    
+      <g>
+        <rect x="2540" y="1670" width="760" height="246" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="2540" y="1670" width="760" height="46" rx="8" fill="#f8fafc"/>
+        <line x1="2540" y1="1716" x2="3300" y2="1716" stroke="#cbd5e1" stroke-width="1.5"/>
+        
+        <text x="2920" y="1700" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">AdminAuditLog</text>
+        <text x="2558" y="1740" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- id: Long</text><text x="2558" y="1768" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- adminId: Long</text><text x="2558" y="1796" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- actionType: String</text><text x="2558" y="1824" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- reason: String</text><text x="2558" y="1852" fill="#334155" font-family="'Consolas', monospace" font-size="15" font-weight="500">- ipAddress: String</text>
+        <line x1="2540" y1="1872" x2="3300" y2="1872" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="2558" y="1896" fill="#0f172a" font-family="'Consolas', monospace" font-size="15" font-weight="600">+ logAction(String action, String reason, String ip): void</text>
+      </g>
+    
+
+
+    <!-- ==================== ARCHITECTURE LEDGER & DESIGN PATTERNS FOOTER ==================== -->
+    <rect x="60" y="2150" width="3280" height="180" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    
+    <text x="100" y="2185" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold" letter-spacing="1">SERVICE-ORIENTED DOMAIN MODEL &amp; DESIGN PATTERN LEDGER</text>
+    
+    <!-- 4 Pattern callout boxes -->
+    <rect x="100" y="2205" width="750" height="52" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
+    <text x="120" y="2227" fill="#3730a3" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold">1. Saga Orchestration Pattern (Order Svc)</text>
+    <text x="120" y="2246" fill="#4f46e5" font-family="system-ui, -apple-system, sans-serif" font-size="13">CheckoutSagaOrchestrator coordinates stock reservation, payment &amp; rollbacks</text>
+
+    <rect x="890" y="2205" width="750" height="52" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+    <text x="910" y="2227" fill="#065f46" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold">2. Strategy Pattern (Payment Processing)</text>
+    <text x="910" y="2246" fill="#059669" font-family="system-ui, -apple-system, sans-serif" font-size="13">PaymentStrategy interface polymorphically implements COD, Wallet, and Razorpay</text>
+
+    <rect x="1680" y="2205" width="780" height="52" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.2"/>
+    <text x="1700" y="2227" fill="#115e59" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold">3. Concurrency Patterns (Optimistic vs Pessimistic)</text>
+    <text x="1700" y="2246" fill="#0d9488" font-family="system-ui, -apple-system, sans-serif" font-size="13">@Version in Product Inventory • @Lock(PESSIMISTIC_WRITE) in Digital Wallet</text>
+
+    <rect x="2500" y="2205" width="800" height="52" rx="6" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2"/>
+    <text x="2520" y="2227" fill="#9f1239" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold">4. Governance &amp; Security Patterns</text>
+    <text x="2520" y="2246" fill="#e11d48" font-family="system-ui, -apple-system, sans-serif" font-size="13">2-Minute Dispute SLA Scheduler • Edge JwtAuthenticationFilter Perimeter</text>
+
+    <text x="100" y="2295" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Legend: Solid Lines = Direct Class Associations (1:N, 1:1)  •  Dashed Lines = Strategy Polymorphism &amp; Saga Coordination  •  Zero compile-time coupling between services.</text>
+  </svg>

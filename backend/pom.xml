@@ -51,14 +51,14 @@
 
         <!-- SonarQube & JaCoCo Configuration (Dashboard on Port 9090) -->
         <sonar.host.url>http://127.0.0.1:9090</sonar.host.url>
-        <sonar.token>${env.SONAR_TOKEN}</sonar.token>
         <sonar.projectKey>eshopping-backend</sonar.projectKey>
         <sonar.moduleKey>${project.groupId}:${project.artifactId}</sonar.moduleKey>
         <sonar.projectName>E-ShoppingZone Backend</sonar.projectName>
         <sonar.scm.disabled>true</sonar.scm.disabled>
+        <sonar.scanner.skipJreProvisioning>true</sonar.scanner.skipJreProvisioning>
         <sonar.java.source>1.8</sonar.java.source>
         <sonar.working.directory>C:/temp/sonar</sonar.working.directory>
-        <sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.coverage.jacoco.xmlReportPaths>**/target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
         <sonar.coverage.exclusions>**/dto/**,**/entity/**,**/model/**,**/config/**,**/exception/**,**/*Application.java,**/client/**,**/aop/**</sonar.coverage.exclusions>
         <sonar.cpd.exclusions>**/dto/**,**/entity/**,**/model/**,**/config/**,**/client/**,**/aop/**</sonar.cpd.exclusions>
         <jacoco.version>0.8.11</jacoco.version>

@@ -112,19 +112,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
     }
 
-    @ExceptionHandler(InvalidInviteCodeException.class)
-    public ResponseEntity<ErrorResponseDTO> handleInvalidInviteCode(InvalidInviteCodeException ex, HttpServletRequest request) {
-        log.warn("Invalid merchant invite code: {}", ex.getMessage());
-        ErrorResponseDTO error = new ErrorResponseDTO(
-                HttpStatus.BAD_REQUEST.value(),
-                "INVALID_INVITE_CODE",
-                ex.getMessage(),
-                request.getRequestURI(),
-                request.getHeader("X-Correlation-Id")
-        );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
-
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleResourceNotFound(ResourceNotFoundException ex, HttpServletRequest request) {
         log.warn("Resource not found: {}", ex.getMessage());

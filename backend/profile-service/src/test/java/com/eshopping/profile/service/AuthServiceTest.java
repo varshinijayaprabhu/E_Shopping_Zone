@@ -4,7 +4,6 @@ import com.eshopping.profile.dto.*;
 import com.eshopping.profile.entity.User;
 import com.eshopping.profile.exception.EmailAlreadyExistsException;
 import com.eshopping.profile.exception.InvalidCredentialsException;
-import com.eshopping.profile.exception.InvalidInviteCodeException;
 import com.eshopping.profile.repository.UserRepository;
 import com.eshopping.profile.security.JwtTokenProvider;
 import com.eshopping.profile.service.impl.AuthServiceImpl;
@@ -47,11 +46,8 @@ class AuthServiceTest {
     @InjectMocks
     private AuthServiceImpl authService;
 
-    private final String validInviteCode = "ESHOPPING_MERCHANT_INVITE_2026";
-
     @BeforeEach
     void setUp() {
-        ReflectionTestUtils.setField(authService, "merchantInviteCode", validInviteCode);
         ReflectionTestUtils.setField(authService, "refreshExpirationDays", 7);
     }
 
@@ -100,10 +96,10 @@ class AuthServiceTest {
     }
 
     @Test
-    @DisplayName("Merchant registration: Success with valid invite code provisions ROLE_MERCHANT")
-    void testRegisterMerchant_Success() {
+    @DisplayName("Merchant registration: Success provisions disabled account pending administrator approval")
+    void testRegisterMerchant_Success_PendingApproval() {
         MerchantRegisterRequestDTO request = new MerchantRegisterRequestDTO(
-                "merchant@eshopping.com", "Password@123", "Bob Merchant", "+91-9876543211", validInviteCode
+                "merchant@eshopping.com", "Password@123", "Bob Merchant", "+91-9876543211"
         );
         MockHttpServletResponse response = new MockHttpServletResponse();
 
@@ -114,26 +110,24 @@ class AuthServiceTest {
             u.setId(20L);
             return u;
         });
-        when(jwtTokenProvider.generateAccessToken(eq(20L), eq("merchant@eshopping.com"), eq("Bob Merchant"), any()))
-                .thenReturn("mock_merchant_jwt");
-        when(jwtTokenProvider.getExpirationMs()).thenReturn(900000L);
-        when(refreshTokenService.createRefreshToken(any(User.class), any(), any()))
-                .thenReturn("mock_merchant_refresh");
 
         AuthResponseDTO result = authService.registerMerchant(request, "127.0.0.1", "Mozilla", response);
 
         assertNotNull(result);
+        assertNull(result.getAccessToken(), "Access token must not be issued for unapproved merchant");
+        assertEquals("merchant@eshopping.com", result.getUser().getEmail());
         assertTrue(result.getUser().getRoles().contains("ROLE_MERCHANT"), "Merchant role must be provisioned");
     }
 
     @Test
-    @DisplayName("Merchant registration: Invalid invite code throws InvalidInviteCodeException")
-    void testRegisterMerchant_InvalidInviteCode() {
+    @DisplayName("Merchant registration: Duplicate email throws EmailAlreadyExistsException")
+    void testRegisterMerchant_DuplicateEmail() {
         MerchantRegisterRequestDTO request = new MerchantRegisterRequestDTO(
-                "merchant@eshopping.com", "Password@123", "Bob Merchant", "+91-9876543211", "WRONG_CODE"
+                "existing@eshopping.com", "Password@123", "Bob Merchant", "+91-9876543211"
         );
+        when(userRepository.existsByEmail("existing@eshopping.com")).thenReturn(true);
 
-        assertThrows(InvalidInviteCodeException.class, () ->
+        assertThrows(EmailAlreadyExistsException.class, () ->
                 authService.registerMerchant(request, "127.0.0.1", "Mozilla", new MockHttpServletResponse())
         );
         verify(userRepository, never()).save(any(User.class));
@@ -257,29 +251,6 @@ class AuthServiceTest {
         assertThrows(InvalidCredentialsException.class, () ->
                 authService.login(request, "127.0.0.1", "Mozilla", new MockHttpServletResponse())
         );
-    }
-
-    @Test
-    @DisplayName("Merchant registration: Without invite code provisions disabled account pending approval")
-    void testRegisterMerchant_NoInviteCode_PendingApproval() {
-        MerchantRegisterRequestDTO request = new MerchantRegisterRequestDTO(
-                "pending@eshopping.com", "Password@123", "Pending Merchant", "+91-9876543212", null
-        );
-        MockHttpServletResponse response = new MockHttpServletResponse();
-
-        when(userRepository.existsByEmail("pending@eshopping.com")).thenReturn(false);
-        when(passwordEncoder.encode("Password@123")).thenReturn("hashed_password");
-        when(userRepository.save(any(User.class))).thenAnswer(i -> {
-            User u = i.getArgument(0);
-            u.setId(25L);
-            return u;
-        });
-
-        AuthResponseDTO result = authService.registerMerchant(request, "127.0.0.1", "Mozilla", response);
-
-        assertNotNull(result);
-        assertNull(result.getAccessToken());
-        assertEquals("pending@eshopping.com", result.getUser().getEmail());
     }
 
     @Test

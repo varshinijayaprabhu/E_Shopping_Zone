@@ -35,7 +35,6 @@ eshopping:
       secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       expiration-ms: 900000
       refresh-expiration-days: 7
-    merchant-invite-code: ESHOPPING_MERCHANT_INVITE_2026
     oauth2:
       authorized-redirect-uri: http://localhost:5173/oauth2/redirect
 

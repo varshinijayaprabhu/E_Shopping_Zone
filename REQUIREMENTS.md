@@ -17,7 +17,7 @@ E-ShoppingZone is an enterprise e-commerce platform facilitating online buying a
 
 The system serves two distinct user personas with segregated capabilities:
 1. **Customer (Shopper)**: Can browse the catalog, search for products without logging in, manage a persistent shopping cart, authenticate securely (via email/password or GitHub OAuth 2.0), execute checkout with automated stock reservation, choose between Digital Wallet and Cash on Delivery (COD), review immutable order histories, and manage their personal profile.
-2. **Merchant (Seller)**: Can register via controlled administrative invite codes, manage products in their catalog (create, edit details, update stock, delete/deactivate) with strict ownership isolation (anti-IDOR), and monitor fulfillment for orders containing their products.
+2. **Merchant (Seller)**: Can apply for merchant registration (reviewed and activated via Administrator Governance), manage products in their catalog (create, edit details, update stock, delete/deactivate) with strict ownership isolation (anti-IDOR), and monitor fulfillment for orders containing their products.
 
 ---
 
@@ -69,7 +69,7 @@ flowchart LR
 
 | Use Case ID | Name | Preconditions | Main Flow | Postconditions |
 | :--- | :--- | :--- | :--- | :--- |
-| **UC-M01** | Merchant Onboarding | Valid Invite Code | Merchant submits registration with `ESHOPPING_MERCHANT_INVITE_2026`. | User created and granted `ROLE_MERCHANT`. |
+| **UC-M01** | Merchant Onboarding | Registration Application | Merchant submits registration; Administrator reviews and approves account via Admin Portal. | User created with `ROLE_MERCHANT` and enabled upon approval. |
 | **UC-M02** | Product Catalog Management | Authenticated Merchant | Merchant creates, updates price/stock, or removes a product. | Anti-IDOR ownership validated; product and inventory updated in `product_db`. |
 | **UC-M03** | Monitor Merchant Orders | Authenticated Merchant | Merchant accesses `/api/orders/merchant`. | Displays orders containing products owned strictly by this merchant. |
 
@@ -159,7 +159,7 @@ Every requirement extracted from `E-ShoppingZone.pdf` is mapped directly to its 
 | **NFR-02** | **Refresh Token Rotation (RTR)** | Cryptographically random opaque tokens (7-day TTL) stored as SHA-256 hashes in MySQL. Delivered via `HttpOnly; SameSite=Lax` cookies. |
 | **NFR-03** | **Replay Attack Detection** | Reusing an already revoked refresh token triggers immediate lineage revocation of all active sessions for that user. |
 | **NFR-04** | **Anti-CSRF Defense** | `AntiCsrfFilter` requires custom header `X-Requested-With: XMLHttpRequest` and Origin whitelisting for all cookie-based endpoints. |
-| **NFR-05** | **Role Separation (RBAC)** | Customer registration strictly grants `ROLE_CUSTOMER`. Merchant registration requires administrative code (`ESHOPPING_MERCHANT_INVITE_2026`). |
+| **NFR-05** | **Role Separation (RBAC)** | Customer registration strictly grants `ROLE_CUSTOMER`. Merchant registration creates account in `PENDING_APPROVAL` status until reviewed and approved by Administrator. |
 | **NFR-06** | **Anti-IDOR Customer Isolation** | Customer endpoints extract `userId` strictly from verified JWT claims (`@AuthenticationPrincipal`). Cross-customer order lookups return `404 Not Found`. |
 | **NFR-07** | **Merchant Ownership Defense** | Merchants can only view, update, or delete products and order items they own. |
 | **NFR-08** | **Internal Saga Security** | Internal endpoints (`/api/products/reserve`, `/api/products/release`, `/api/wallet/pay`, `/api/wallet/refund`, `/api/orders/reconcile`) require `X-Internal-Secret`. |

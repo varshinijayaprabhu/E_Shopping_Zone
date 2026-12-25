@@ -1,4 +1,4 @@
-# E-ShoppingZone Full-System Integration & End-to-End Verification Script
+﻿# E-ShoppingZone Full-System Integration & End-to-End Verification Script
 # Tests all 7 Spring Boot Microservices, Eureka Discovery Server, API Gateway, React Frontend, and MySQL
 
 $ErrorActionPreference = "Continue"
@@ -297,12 +297,22 @@ $merchantRegPayload = @{
     email = $merchantEmail
     password = "Pass1234!"
     phoneNumber = "9876543211"
-    merchantInviteCode = "ESHOPPING_MERCHANT_INVITE_2026"
 } | ConvertTo-Json
 
 $merchantReg = Invoke-RestMethod -Uri "http://localhost:8080/api/auth/register-merchant" -Method Post -Body $merchantRegPayload -ContentType "application/json" -UseBasicParsing
 $mchEmailVal = if ($merchantReg.user) { $merchantReg.user.email } elseif ($merchantReg.email) { $merchantReg.email } else { $merchantEmail }
-Write-Host "[OK] Merchant registered: $mchEmailVal" -ForegroundColor Green
+$mchIdVal = if ($merchantReg.user) { $merchantReg.user.id } elseif ($merchantReg.data -and $merchantReg.data.user) { $merchantReg.data.user.id } else { $merchantReg.id }
+Write-Host "[OK] Merchant registered (Pending Admin Approval): $mchEmailVal (ID: $mchIdVal)" -ForegroundColor Green
+
+# Admin logs in to approve the new merchant
+$adminLoginPayload = @{ email = "admin@eshopping.com"; password = "Pass1234!" } | ConvertTo-Json
+$adminLoginRes = Invoke-RestMethod -Uri "http://localhost:8080/api/auth/login" -Method Post -Body $adminLoginPayload -ContentType "application/json" -UseBasicParsing
+$adminJwt = if ($adminLoginRes.accessToken) { $adminLoginRes.accessToken } else { $adminLoginRes.data.accessToken }
+$adminHeader = @{ "Authorization" = "Bearer $adminJwt" }
+
+$approvePayload = @{ enabled = $true; reason = "Approved via E2E Verification" } | ConvertTo-Json
+$null = Invoke-RestMethod -Uri "http://localhost:8080/api/admin/merchants/$mchIdVal/status" -Method Put -Headers $adminHeader -Body $approvePayload -ContentType "application/json" -UseBasicParsing
+Write-Host "[OK] Administrator approved merchant #$mchIdVal" -ForegroundColor Green
 
 $mchLoginPayload = @{ email = $merchantEmail; password = "Pass1234!" } | ConvertTo-Json
 $mchLoginRes = Invoke-RestMethod -Uri "http://localhost:8080/api/auth/login" -Method Post -Body $mchLoginPayload -ContentType "application/json" -UseBasicParsing

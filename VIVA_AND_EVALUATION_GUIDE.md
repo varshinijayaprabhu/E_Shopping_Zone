@@ -375,12 +375,12 @@ PRODUCT-SERVICE     WALLET-SERVICE       CART-SERVICE
 
 ### Q18: What is Privilege Escalation in web security, and why is an Admin Approval workflow superior to a shared secret invite code?
 > **Answer**: *"**Privilege Escalation** (OWASP Top 10 - Broken Access Control / CWE-269) occurs when an attacker obtains permissions or roles assigned to higher-privilege users. 
-> Initially, some demo applications use a client-side 'Merchant Invite Code' (e.g., `ESHOPPING_MERCHANT_INVITE_2026`). In real-world security, this is a major anti-pattern because:
-> - The invite key acts as a static **Pre-Shared Key (PSK)**. If included in frontend source code, client documentation, or leaked in an email, any customer can input the key and self-elevate their privileges from `ROLE_CUSTOMER` to `ROLE_MERCHANT`.
-> - Static keys cannot be easily revoked per user and lack attribution (you cannot know who leaked the code).
+> Naive implementations often rely on a client-side 'Merchant Invite Code' or pre-shared key. In web security, this is a major anti-pattern because:
+> - The invite key acts as a static **Pre-Shared Key (PSK)**. If included in frontend source code, client documentation, or leaked in transit, any customer can self-elevate their privileges from `ROLE_CUSTOMER` to `ROLE_MERCHANT`.
+> - Static keys cannot be easily revoked per user and lack attribution (you cannot know who leaked or misused the code).
 > 
-> In contrast, our **Admin Approval Workflow** enforces **Zero-Trust Role Governance**:
-> - Registration only captures the user's intent to sell.
+> For these reasons, E-ShoppingZone rejected static invite codes in favor of an **Admin Approval Workflow** enforcing **Zero-Trust Role Governance**:
+> - Merchant registration only captures the user's intent to sell and records the account in disabled (`enabled = false`) state.
 > - The assignment of active seller privileges requires a cryptographic `ROLE_ADMIN` JWT, audited human review, and a state transition (`enabled = true`) in the database.
 > - Every status toggle produces an immutable record in `admin_audit_logs` with the administrator's ID, timestamp, target merchant email, and IP address, ensuring non-repudiation."*
 

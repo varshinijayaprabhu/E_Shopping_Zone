@@ -51,10 +51,10 @@ public class AuthController {
     }
 
     @PostMapping("/register-merchant")
-    @Operation(summary = "Merchant Registration", description = "Registers a new merchant account with ROLE_MERCHANT via a controlled administrative invite code.")
+    @Operation(summary = "Merchant Registration", description = "Registers a new merchant account with ROLE_MERCHANT (created in PENDING_APPROVAL status until reviewed by Administrator).")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Merchant account created successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid merchant invite code or validation error"),
+            @ApiResponse(responseCode = "201", description = "Merchant account created successfully (pending administrator approval)"),
+            @ApiResponse(responseCode = "400", description = "Validation error"),
             @ApiResponse(responseCode = "409", description = "Email is already registered")
     })
     public ResponseEntity<AuthResponseDTO> registerMerchant(

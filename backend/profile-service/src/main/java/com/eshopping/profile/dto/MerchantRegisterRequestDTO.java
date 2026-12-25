@@ -7,7 +7,7 @@ import javax.validation.constraints.Size;
 
 /**
  * Merchant Registration Request DTO.
- * Requires an administrative merchant invite code for controlled provisioning.
+ * Provisions merchant in PENDING_APPROVAL status until verified by Administrator.
  */
 public class MerchantRegisterRequestDTO {
 
@@ -30,9 +30,6 @@ public class MerchantRegisterRequestDTO {
     @Pattern(regexp = "^\\+?[0-9\\-\\s]{7,25}$", message = "Phone number must be a valid international or local phone format")
     private String phoneNumber;
 
-    // Optional invite code (legacy/compatibility; no longer required for registration)
-    private String merchantInviteCode;
-
     public MerchantRegisterRequestDTO() {
     }
 
@@ -41,14 +38,6 @@ public class MerchantRegisterRequestDTO {
         this.password = password;
         this.fullName = fullName;
         this.phoneNumber = phoneNumber;
-    }
-
-    public MerchantRegisterRequestDTO(String email, String password, String fullName, String phoneNumber, String merchantInviteCode) {
-        this.email = email;
-        this.password = password;
-        this.fullName = fullName;
-        this.phoneNumber = phoneNumber;
-        this.merchantInviteCode = merchantInviteCode;
     }
 
     public String getEmail() {
@@ -81,14 +70,6 @@ public class MerchantRegisterRequestDTO {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
-    }
-
-    public String getMerchantInviteCode() {
-        return merchantInviteCode;
-    }
-
-    public void setMerchantInviteCode(String merchantInviteCode) {
-        this.merchantInviteCode = merchantInviteCode;
     }
 }
 

@@ -1,60 +1,74 @@
 -- ==============================================================================
--- E-ShoppingZone: Additional Product Catalog Seed Script
--- Adds 16 new rich products across 4 categories (IDs 13-28) + inventory records
+-- E-ShoppingZone: Expanded Product Catalog Seed Script
+-- Adds 2 New Categories: Sports & Fitness (ID 7), Gourmet Food & Snacks (ID 8)
+-- Adds 16 New Products across all existing + new categories (IDs 29-44)
+-- Inserts corresponding Inventory records
 -- ==============================================================================
 
 USE product_db;
 
--- 1. Insert Additional Products (IDs 13-28)
-INSERT INTO products (id, merchant_id, category_id, name, sku, description, price, image_url, active) VALUES
--- Electronics (Category 1)
-(13, 2, 1, 'Mechanical RGB Gaming Keyboard with Hot-Swappable Switches', 'ELEC-KB-004', 'Linear red mechanical switches, per-key RGB backlighting, sound-dampening foam, and aircraft-grade aluminum top plate', 6499.00, 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=500', 1),
-(14, 2, 1, 'Flagship 5G Smartphone 256GB Midnight Black', 'ELEC-PHN-005', '6.7-inch 120Hz AMOLED display, triple 50MP Sony camera system, 5000mAh battery with 68W fast charging', 54999.00, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500', 1),
-(15, 2, 1, 'Portable Waterproof Bluetooth Speaker 30W Stereo', 'ELEC-SPK-006', 'IPX7 waterproof rating, dual passive radiators for deep bass, 24-hour continuous playtime, and party pairing mode', 3799.00, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500', 1),
-(16, 2, 1, 'Fast Charging Power Bank 20000mAh with LED Display', 'ELEC-PB-007', 'Dual USB-C 65W PD + QC 3.0 output, digital percentage display, multi-device simultaneous charging, and airline approved', 2199.00, 'https://images.unsplash.com/photo-1609592426868-45e032543958?w=500', 1),
-
--- Apparel (Category 2)
-(17, 2, 2, 'Premium Wool Blend Tailored Overcoat Charcoal', 'APP-COT-004', 'Italian-inspired slim cut overcoat crafted with heavy wool-cashmere blend, notched lapels, and silk-lined interior', 6999.00, 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500', 1),
-(18, 2, 2, 'Comfort Stretch Slim-Fit Chinos Navy Blue', 'APP-CHN-005', 'Four-way stretch twill fabric with wrinkle-resistant finish, concealed zippered coin pocket, and flex waistband', 1899.00, 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500', 1),
-(19, 2, 2, 'Handcrafted Genuine Leather Crossbody Bag Tan', 'APP-BAG-006', 'Full-grain vegetable-tanned leather with antique brass hardware, padded tablet compartment, and adjustable shoulder strap', 3299.00, 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500', 1),
-(20, 2, 2, 'Cozy Heavyweight Fleece Pullover Hoodie Heather Grey', 'APP-HOD-007', '400 GSM brushed fleece cotton, double-layered hood with metal-tipped drawstrings, and kangaroo hand-warmer pocket', 1599.00, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500', 1),
-
--- Books (Category 3)
-(21, 2, 3, 'The Psychology of Money: Timeless Lessons on Wealth', 'BK-FIN-004', 'Morgan Housel bestselling exploration of how our emotions, biases, and ego shape our financial decisions and success', 450.00, 'https://images.unsplash.com/photo-1592496431122-2349e0fbc666?w=500', 1),
-(22, 2, 3, 'Sapiens: A Brief History of Humankind by Yuval Noah Harari', 'BK-HIS-005', 'A groundbreaking journey through 70,000 years of human evolution, culture, cognitive revolutions, and civilization', 699.00, 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500', 1),
-(23, 2, 3, 'Deep Work: Rules for Focused Success in a Distracted World', 'BK-PROD-006', 'Cal Newport actionable blueprint for cultivating intense concentration and mastering hard things in the modern workplace', 550.00, 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500', 1),
-(24, 2, 3, 'The Pragmatic Programmer: Your Journey To Mastery (20th Anniv)', 'BK-TECH-007', 'David Thomas & Andrew Hunt classic guide to career longevity, code craftsmanship, pragmatic thinking, and software excellence', 1699.00, 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500', 1),
-
--- Personal Care (Category 4)
-(25, 2, 4, 'Broad Spectrum Mineral Sunscreen SPF 50+ PA++++ 100ml', 'PC-SUN-004', 'Non-greasy, zero white-cast zinc oxide and niacinamide formula providing ultra-light UVA/UVB defense for all skin types', 749.00, 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500', 1),
-(26, 2, 4, 'Pure Moroccan Argan Hair Repair Treatment 100ml', 'PC-OIL-005', 'Cold-pressed organic argan oil enriched with vitamin E, restoring split ends, adding luminous shine, and taming frizz', 999.00, 'https://images.unsplash.com/photo-1608248597359-58a3a93e390c?w=500', 1),
-(27, 2, 4, 'Activated Charcoal Detox Body Wash 300ml with Tea Tree Oil', 'PC-BDY-006', 'Deep pore cleansing body wash with micro-exfoliating volcanic pumice, cooling peppermint, and antibacterial tea tree', 499.00, 'https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=500', 1),
-(28, 2, 4, 'Natural Botanical Hydrating Lip Balm Trio (Vanilla, Mint, Berry)', 'PC-LIP-007', 'Beeswax, organic shea butter, and sweet almond oil lip therapy trio keeping lips deeply moisturized for 12 hours', 349.00, 'https://images.unsplash.com/photo-1567928805162-f6745f949c12?w=500', 1)
+-- 1. Insert New Categories (Sports & Fitness, Gourmet Food & Snacks)
+INSERT INTO categories (id, name, slug, description, image_url) VALUES
+(7, 'Sports & Fitness', 'sports-fitness', 'Workout equipment, yoga gear, recovery rollers, and active fitness essentials', 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500'),
+(8, 'Gourmet Food & Snacks', 'food-snacks', 'Artisanal chocolates, organic matcha, specialty coffee, and healthy snacking', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500')
 ON DUPLICATE KEY UPDATE 
     name = VALUES(name),
+    slug = VALUES(slug),
+    description = VALUES(description),
+    image_url = VALUES(image_url);
+
+-- 2. Insert Products (IDs 29-44)
+INSERT INTO products (id, merchant_id, category_id, name, sku, description, price, image_url, active) VALUES
+-- Category 1: Electronics (Additional)
+(29, 2, 1, 'Smart 4K Foldable Drone with 3-Axis Gimbal & GPS', 'ELEC-DRN-008', 'Ultra-lightweight 4K aerial camera drone with 35-min flight time, optical flow positioning, and auto return-to-home', 34999.00, 'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=500', 1),
+(30, 2, 1, 'Ergonomic Wireless Vertical Mouse Dual Bluetooth & 2.4G', 'ELEC-MOU-009', 'Scientifically designed ergonomic vertical grip reducing wrist fatigue with silent clicks and rechargeable battery', 1899.00, 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500', 1),
+
+-- Category 2: Apparel (Additional)
+(31, 2, 2, 'Polarized Classic Aviator Sunglasses UV400 Protection', 'APP-SUN-008', 'Ultra-light metal frame with scratch-resistant polarized lenses eliminating glare for outdoor driving and travel', 2499.00, 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500', 1),
+(32, 2, 2, 'Water-Resistant City Commuter Laptop Backpack 25L', 'APP-BPK-009', 'Durable ballistic nylon backpack with dedicated 16-inch padded laptop sleeve, USB charging pass-through, and luggage strap', 2999.00, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500', 1),
+
+-- Category 3: Books (Additional)
+(33, 2, 3, 'System Design Interview – An Insider Guide by Alex Xu', 'BK-TECH-008', 'Comprehensive visual guide to architecting massive scale distributed backends, rate limiters, and message queues', 2199.00, 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500', 1),
+(34, 2, 3, 'Thinking, Fast and Slow by Daniel Kahneman', 'BK-PSY-009', 'Nobel laureate Daniel Kahneman seminal exploration of intuitive fast thinking versus deliberate logical reasoning', 699.00, 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500', 1),
+
+-- Category 5: Watches & Accessories (Unconventional category)
+(37, 2, 5, 'Minimalist Rose Gold Mesh Chronograph Watch with Sapphire Glass', 'WCH-CHR-001', 'Japanese quartz movement with sunray dial, stainless steel Milanese magnetic loop strap, and 50m water resistance', 7999.00, 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500', 1),
+(38, 2, 5, 'Handmade Genuine Leather 3-Slot Watch Travel Case Tan', 'WCH-ROL-002', 'Supple full-grain leather roll with plush micro-suede cushions protecting luxury timepieces during international travel', 2499.00, 'https://images.unsplash.com/photo-1622434641406-a158123450f9?w=500', 1),
+
+-- Category 6: Home & Kitchen (Unconventional category)
+(39, 2, 6, 'Cold Brew Coffee Maker & Iced Tea Infuser 1.5L Borosilicate', 'HM-COF-001', 'Heavy-duty thermal shock resistant glass pitcher with ultra-fine stainless steel mesh filter for smooth cold brews', 1999.00, 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=500', 1),
+(40, 2, 6, 'Cast Iron Pre-Seasoned Dutch Oven with Lid 5-Quart', 'HM-POT-002', 'Even heat distribution cast iron pot perfect for artisan sourdough baking, slow braises, and hearty family stews', 3899.00, 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500', 1),
+
+-- Category 7: Sports & Fitness (NEW Category)
+(41, 2, 7, 'Adjustable Quick-Select Dumbbell Pair (5kg to 25kg)', 'SP-DMB-001', 'Rapid dial weight adjustment system replacing 10 pairs of dumbbells for space-saving full body home workouts', 8999.00, 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500', 1),
+(42, 2, 7, 'Non-Slip Eco-Friendly Natural Cork Yoga Mat 6mm', 'SP-YOG-002', 'Organic cork surface offering superior non-slip sweat traction with natural rubber base and printed body alignment guide', 1799.00, 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500', 1),
+
+-- Category 8: Gourmet Food & Snacks (NEW Category)
+(43, 2, 8, 'Artisanal Dark Chocolate Sea Salt Caramel Truffles Box', 'FD-TRF-001', 'Handcrafted 70% single-origin Belgian dark chocolate ganache infused with Fleur de Sel sea salt caramels (Pack of 16)', 850.00, 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500', 1),
+(44, 2, 8, 'Organic Ceremonial Grade Japanese Uji Matcha 100g', 'FD-MTC-002', 'First harvest stone-ground green tea powder rich in antioxidants and L-theanine for jitter-free focus and matcha lattes', 1299.00, 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500', 1)
+ON DUPLICATE KEY UPDATE 
+    name = VALUES(name),
+    category_id = VALUES(category_id),
     description = VALUES(description),
     price = VALUES(price),
     image_url = VALUES(image_url),
     active = VALUES(active);
 
--- 2. Insert Inventory Records for Products 13-28
+-- 3. Insert Inventory Records for Products 29-44
 INSERT INTO inventory (id, product_id, available_stock, reserved_stock, version) VALUES
-(13, 13, 85, 0, 0),
-(14, 14, 40, 0, 0),
-(15, 15, 120, 0, 0),
-(16, 16, 150, 0, 0),
-(17, 17, 45, 0, 0),
-(18, 18, 110, 0, 0),
-(19, 19, 60, 0, 0),
-(20, 20, 130, 0, 0),
-(21, 21, 140, 0, 0),
-(22, 22, 95, 0, 0),
-(23, 23, 100, 0, 0),
-(24, 24, 70, 0, 0),
-(25, 25, 125, 0, 0),
-(26, 26, 80, 0, 0),
-(27, 27, 115, 0, 0),
-(28, 28, 160, 0, 0)
+(29, 29, 30, 0, 0),
+(30, 30, 75, 0, 0),
+(31, 31, 60, 0, 0),
+(32, 32, 85, 0, 0),
+(33, 33, 90, 0, 0),
+(34, 34, 110, 0, 0),
+(37, 37, 40, 0, 0),
+(38, 38, 25, 0, 0),
+(39, 39, 80, 0, 0),
+(40, 40, 20, 0, 0),
+(41, 41, 55, 0, 0),
+(42, 42, 95, 0, 0),
+(43, 43, 120, 0, 0),
+(44, 44, 70, 0, 0)
 ON DUPLICATE KEY UPDATE 
     available_stock = VALUES(available_stock);
-

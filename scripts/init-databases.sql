@@ -135,7 +135,6 @@ INSERT INTO products (id, merchant_id, category_id, name, sku, description, pric
 (5, 2, 2, 'Organic Cotton Minimalist T-Shirt', 'APP-TSH-002', '100% GOTS certified combed organic cotton with reinforced crew neckline', 799.00, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500', 1),
 (6, 2, 2, 'Breathable Performance Running Shoes', 'APP-SHO-003', 'Engineered mesh upper with responsive foam cushioning for road running', 4299.00, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500', 1),
 (7, 2, 3, 'Designing Data-Intensive Applications', 'BK-TECH-001', 'The definitive guide to distributed systems, storage engines, and reliability', 1850.00, 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500', 1),
-(8, 2, 3, 'Clean Architecture: A Craftsman\'s Guide', 'BK-TECH-002', 'Robert C. Martin guide to software structure, component boundaries, and decoupling', 1250.00, 'https://images.unsplash.com/photo-1532012164546-f432f2e3edd4?w=500', 1),
 (9, 2, 3, 'Atomic Habits: An Easy & Proven Way', 'BK-SELF-003', 'James Clear framework for building remarkable lifelong daily habits', 599.00, 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=500', 1),
 (10, 2, 4, 'Organic Botanical Facial Cleanser 200ml', 'PC-CLN-001', 'Gentle clarifying face wash with green tea extract and tea tree essential oil', 649.00, 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500', 1),
 (11, 2, 4, 'Hydrating Hyaluronic Acid Serum 50ml', 'PC-SRM-002', 'Multi-molecular weight hyaluronic acid formula for deep barrier hydration', 899.00, 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500', 1),
@@ -143,7 +142,6 @@ INSERT INTO products (id, merchant_id, category_id, name, sku, description, pric
 (13, 2, 1, 'Mechanical RGB Gaming Keyboard with Hot-Swappable Switches', 'ELEC-KB-004', 'Linear red mechanical switches, per-key RGB backlighting, sound-dampening foam, and aircraft-grade aluminum top plate', 6499.00, 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=500', 1),
 (14, 2, 1, 'Flagship 5G Smartphone 256GB Midnight Black', 'ELEC-PHN-005', '6.7-inch 120Hz AMOLED display, triple 50MP Sony camera system, 5000mAh battery with 68W fast charging', 54999.00, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500', 1),
 (15, 2, 1, 'Portable Waterproof Bluetooth Speaker 30W Stereo', 'ELEC-SPK-006', 'IPX7 waterproof rating, dual passive radiators for deep bass, 24-hour continuous playtime, and party pairing mode', 3799.00, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500', 1),
-(16, 2, 1, 'Fast Charging Power Bank 20000mAh with LED Display', 'ELEC-PB-007', 'Dual USB-C 65W PD + QC 3.0 output, digital percentage display, multi-device simultaneous charging, and airline approved', 2199.00, 'https://images.unsplash.com/photo-1609592426868-45e032543958?w=500', 1),
 (17, 2, 2, 'Premium Wool Blend Tailored Overcoat Charcoal', 'APP-COT-004', 'Italian-inspired slim cut overcoat crafted with heavy wool-cashmere blend, notched lapels, and silk-lined interior', 6999.00, 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500', 1),
 (18, 2, 2, 'Comfort Stretch Slim-Fit Chinos Navy Blue', 'APP-CHN-005', 'Four-way stretch twill fabric with wrinkle-resistant finish, concealed zippered coin pocket, and flex waistband', 1899.00, 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500', 1),
 (19, 2, 2, 'Handcrafted Genuine Leather Crossbody Bag Tan', 'APP-BAG-006', 'Full-grain vegetable-tanned leather with antique brass hardware, padded tablet compartment, and adjustable shoulder strap', 3299.00, 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500', 1),
@@ -153,9 +151,7 @@ INSERT INTO products (id, merchant_id, category_id, name, sku, description, pric
 (23, 2, 3, 'Deep Work: Rules for Focused Success in a Distracted World', 'BK-PROD-006', 'Cal Newport actionable blueprint for cultivating intense concentration and mastering hard things in the modern workplace', 550.00, 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500', 1),
 (24, 2, 3, 'The Pragmatic Programmer: Your Journey To Mastery (20th Anniv)', 'BK-TECH-007', 'David Thomas & Andrew Hunt classic guide to career longevity, code craftsmanship, pragmatic thinking, and software excellence', 1699.00, 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500', 1),
 (25, 2, 4, 'Broad Spectrum Mineral Sunscreen SPF 50+ PA++++ 100ml', 'PC-SUN-004', 'Non-greasy, zero white-cast zinc oxide and niacinamide formula providing ultra-light UVA/UVB defense for all skin types', 749.00, 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500', 1),
-(26, 2, 4, 'Pure Moroccan Argan Hair Repair Treatment 100ml', 'PC-OIL-005', 'Cold-pressed organic argan oil enriched with vitamin E, restoring split ends, adding luminous shine, and taming frizz', 999.00, 'https://images.unsplash.com/photo-1608248597359-58a3a93e390c?w=500', 1),
-(27, 2, 4, 'Activated Charcoal Detox Body Wash 300ml with Tea Tree Oil', 'PC-BDY-006', 'Deep pore cleansing body wash with micro-exfoliating volcanic pumice, cooling peppermint, and antibacterial tea tree', 499.00, 'https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=500', 1),
-(28, 2, 4, 'Natural Botanical Hydrating Lip Balm Trio (Vanilla, Mint, Berry)', 'PC-LIP-007', 'Beeswax, organic shea butter, and sweet almond oil lip therapy trio keeping lips deeply moisturized for 12 hours', 349.00, 'https://images.unsplash.com/photo-1567928805162-f6745f949c12?w=500', 1)
+(27, 2, 4, 'Activated Charcoal Detox Body Wash 300ml with Tea Tree Oil', 'PC-BDY-006', 'Deep pore cleansing body wash with micro-exfoliating volcanic pumice, cooling peppermint, and antibacterial tea tree', 499.00, 'https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=500', 1)
 ON DUPLICATE KEY UPDATE name=VALUES(name);
 
 -- Pre-seed Inventory
@@ -167,7 +163,6 @@ INSERT INTO inventory (id, product_id, available_stock, reserved_stock, version)
 (5, 5, 200, 0, 0),
 (6, 6, 60, 0, 0),
 (7, 7, 75, 0, 0),
-(8, 8, 80, 0, 0),
 (9, 9, 150, 0, 0),
 (10, 10, 90, 0, 0),
 (11, 11, 110, 0, 0),
@@ -175,7 +170,6 @@ INSERT INTO inventory (id, product_id, available_stock, reserved_stock, version)
 (13, 13, 85, 0, 0),
 (14, 14, 40, 0, 0),
 (15, 15, 120, 0, 0),
-(16, 16, 150, 0, 0),
 (17, 17, 45, 0, 0),
 (18, 18, 110, 0, 0),
 (19, 19, 60, 0, 0),
@@ -185,9 +179,7 @@ INSERT INTO inventory (id, product_id, available_stock, reserved_stock, version)
 (23, 23, 100, 0, 0),
 (24, 24, 70, 0, 0),
 (25, 25, 125, 0, 0),
-(26, 26, 80, 0, 0),
-(27, 27, 115, 0, 0),
-(28, 28, 160, 0, 0)
+(27, 27, 115, 0, 0)
 ON DUPLICATE KEY UPDATE available_stock=VALUES(available_stock);
 
 -- ==============================================================================

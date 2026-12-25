@@ -8,8 +8,8 @@
 
 > [!IMPORTANT]
 > **Controlled Merchant Provisioning**:
-> Public self-registration for `ROLE_MERCHANT` is forbidden to prevent unauthorized merchant privilege escalation. Merchant accounts are provisioned via:
-> 1. Dedicated invite-token endpoint: `POST /api/auth/register-merchant` (requires valid administrative `merchantInviteCode`).
+> Public self-registration for active `ROLE_MERCHANT` is forbidden to prevent unauthorized merchant privilege escalation. Merchant accounts are provisioned via:
+> 1. Merchant application endpoint: `POST /api/auth/register-merchant` (creates account in `PENDING_APPROVAL` status until reviewed and approved by Administrator).
 > 2. System database seeding for demo merchant accounts (`merchant@eshopping.com`).
 
 ### Request Body (`POST /api/auth/register` - Customer)
@@ -43,11 +43,11 @@
 
 ---
 
-## 2. Register Merchant Account (Controlled Provisioning)
+## 2. Register Merchant Account (Administrator Governance)
 
 - **Endpoint**: `POST /api/auth/register-merchant`
-- **Access**: Controlled (Requires valid administrative invitation secret)
-- **Description**: Registers a verified merchant account.
+- **Access**: Public application (requires Administrator approval before activation)
+- **Description**: Registers a merchant account in `PENDING_APPROVAL` status. Accounts remain disabled until reviewed and activated via the Administrator Dashboard.
 
 ### Request Body
 ```json
@@ -55,8 +55,7 @@
   "email": "merchant.seller@example.com",
   "password": "Password@123",
   "fullName": "Seller Enterprise",
-  "phoneNumber": "+91-9876543219",
-  "merchantInviteCode": "ESHOPPING_MERCHANT_INVITE_2026"
+  "phoneNumber": "+91-9876543219"
 }
 ```
 
@@ -64,7 +63,7 @@
 ```json
 {
   "success": true,
-  "message": "Merchant registered and provisioned successfully",
+  "message": "Merchant registered successfully (pending administrator approval)",
   "data": {
     "userId": 5,
     "email": "merchant.seller@example.com",
@@ -75,7 +74,7 @@
 ```
 
 ### Errors
-- `400 Bad Request` (`INVALID_INVITE_CODE`): Merchant invite code is missing, invalid, or expired.
+- `400 Bad Request` (`VALIDATION_ERROR`): Invalid request payload format or constraint failure.
 - `409 Conflict` (`EMAIL_ALREADY_EXISTS`): User with email is already registered.
 
 ---

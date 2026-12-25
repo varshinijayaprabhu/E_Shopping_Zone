@@ -154,20 +154,25 @@ The platform enforces strict separation between shoppers (`ROLE_CUSTOMER`) and s
 flowchart LR
     subgraph Registration ["Registration Endpoints"]
         CustReg["POST /api/auth/register<br/>(Public)"]
-        MerchReg["POST /api/auth/register-merchant<br/>(Invite Guarded)"]
+        MerchReg["POST /api/auth/register-merchant<br/>(Pending Approval)"]
     end
 
-    subgraph Roles ["Granted System Roles"]
-        RoleCust["ROLE_CUSTOMER"]
-        RoleMerch["ROLE_MERCHANT"]
+    subgraph Governance ["Administrator Governance"]
+        AdminApprove["Admin Review & Status Toggle<br/>PUT /api/admin/merchants/{id}/status"]
     end
 
-    CustReg -->|Strictly hardcoded| RoleCust
-    MerchReg -->|Validates ESHOPPING_MERCHANT_INVITE_CODE| RoleMerch
+    subgraph Roles ["Active System Roles"]
+        RoleCust["ROLE_CUSTOMER (Active immediately)"]
+        RoleMerch["ROLE_MERCHANT (Active after Admin Approval)"]
+    end
+
+    CustReg -->|Direct activation| RoleCust
+    MerchReg -->|Creates disabled account| AdminApprove
+    AdminApprove -->|Admin verification| RoleMerch
 ```
 
 1. **Anti-Escalation**: The customer registration endpoint ignores any role requests in the payload and exclusively grants `ROLE_CUSTOMER`.
-2. **Administrative Secret**: Merchant registration requires matching `ESHOPPING_MERCHANT_INVITE_CODE` (`ESHOPPING_MERCHANT_INVITE_2026`). Invalid or missing codes result in `403 Forbidden`.
+2. **Administrator Governance**: Merchant registration creates accounts with `enabled = false` (`PENDING_APPROVAL`). Elevated merchant capabilities are strictly gated behind administrator verification and manual approval via the Admin Dashboard.
 
 ---
 

@@ -84,7 +84,7 @@ frontend/
 │   │   ├── OrderDetailPage.tsx  # Order snapshot, item breakdown, cancel order
 │   │   ├── ProfilePage.tsx      # User profile view and update
 │   │   ├── LoginPage.tsx        # Sign-in with one-click demo logins & GitHub OAuth
-│   │   ├── RegisterPage.tsx     # Customer & Merchant (invite-code) signup
+│   │   ├── RegisterPage.tsx     # Customer & Merchant signup (admin approval workflow)
 │   │   ├── OAuthRedirectHandler.tsx
 │   │   ├── NotFoundPage.tsx
 │   │   └── merchant/
